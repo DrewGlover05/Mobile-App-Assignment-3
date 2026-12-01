@@ -3,6 +3,7 @@ import 'item.dart';
 import 'db_helper.dart';
 import 'order_plan.dart';
 import 'manage_items_screen.dart';
+import 'order_plans_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -158,6 +159,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 MaterialPageRoute(builder: (context) => const ManageItemsScreen()),
               );
               _loadMenu();
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.history),
+            tooltip: 'Order Plans History',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const OrderPlansScreen()),
+              );
             },
           ),
           Center(

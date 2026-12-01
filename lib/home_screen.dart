@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'item.dart';
 import 'db_helper.dart';
 import 'order_plan.dart';
+import 'manage_items_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -148,7 +149,17 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: wingstopGreen,
         foregroundColor: Colors.white,
         actions: [
-          // Cart item count badge
+          IconButton(
+            icon: const Icon(Icons.restaurant_menu),
+            tooltip: 'Manage Menu Items',
+            onPressed: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ManageItemsScreen()),
+              );
+              _loadMenu();
+            },
+          ),
           Center(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),

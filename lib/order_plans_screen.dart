@@ -71,10 +71,9 @@ class _OrderPlansScreenState extends State<OrderPlansScreen> {
               if (plan.id != null) {
                 await DatabaseHelper.instance.deleteOrderPlan(plan.id!);
               }
-              if (mounted) {
-                Navigator.pop(context);
-                _loadOrderPlans();
-              }
+              if (!mounted) return;
+              Navigator.pop(context);
+              _loadOrderPlans();
             },
             child: const Text('Delete'),
           ),

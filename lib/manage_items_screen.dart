@@ -96,6 +96,7 @@ class _ManageItemsScreenState extends State<ManageItemsScreen> {
               if (formKey.currentState!.validate()) {
                 final name = nameController.text.trim();
                 final cost = double.parse(costController.text.trim());
+                final localContext = context;
 
                 if (item == null) {
                   await DatabaseHelper.instance.insertItem(Item(name: name, cost: cost));
@@ -105,10 +106,10 @@ class _ManageItemsScreenState extends State<ManageItemsScreen> {
                   );
                 }
 
-                if (mounted) {
-                  Navigator.pop(context);
-                  _loadItems();
-                }
+                if (!mounted) return;
+                // ignore: use_build_context_synchronously
+                Navigator.pop(localContext);
+                _loadItems();
               }
             },
             child: Text(item == null ? 'Add' : 'Save'),
@@ -119,14 +120,15 @@ class _ManageItemsScreenState extends State<ManageItemsScreen> {
   }
 
   void _confirmDelete(Item item) {
+    final localContext = context;
     showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
+      context: localContext,
+      builder: (dialogContext) => AlertDialog(
         title: const Text('Delete Food Item'),
         content: Text('Are you sure you want to delete "${item.name}"?'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
             child: const Text('Cancel'),
           ),
           ElevatedButton(
@@ -138,10 +140,10 @@ class _ManageItemsScreenState extends State<ManageItemsScreen> {
               if (item.id != null) {
                 await DatabaseHelper.instance.deleteItem(item.id!);
               }
-              if (mounted) {
-                Navigator.pop(context);
-                _loadItems();
-              }
+              if (!mounted) return;
+              // ignore: use_build_context_synchronously
+              Navigator.pop(dialogContext);
+              _loadItems();
             },
             child: const Text('Delete'),
           ),

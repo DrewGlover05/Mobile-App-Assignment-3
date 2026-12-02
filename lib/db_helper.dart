@@ -118,11 +118,7 @@ class DatabaseHelper {
 
   Future<OrderPlan?> getOrderPlanByDate(String date) async {
     final db = await instance.database;
-    final maps = await db.query(
-      'order_plans',
-      where: 'date = ?',
-      whereArgs: [date],
-    );
+    final maps = await db.query('order_plans', where: 'date = ?', whereArgs: [date],);
     if (maps.isNotEmpty) {
       return OrderPlan.fromMap(maps.first);
     }

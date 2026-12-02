@@ -4,6 +4,7 @@ import 'db_helper.dart';
 import 'order_plan.dart';
 import 'manage_items_screen.dart';
 import 'order_plans_screen.dart';
+import 'checkout_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -151,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
         foregroundColor: Colors.white,
         actions: [
           IconButton(
-            icon: const Icon(Icons.restaurant_menu),
+            icon: const Icon(Icons.restaurant),
             tooltip: 'Manage Menu Items',
             onPressed: () async {
               await Navigator.push(
@@ -171,15 +172,32 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             },
           ),
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Text(
-                'Cart: ${_cart.length}',
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
+          IconButton(
+            icon: Badge(
+              label: Text('${_cart.length}'),
+              isLabelVisible: _cart.isNotEmpty,
+              backgroundColor: Colors.white,
+              textColor: wingstopGreen,
+              child: const Icon(Icons.shopping_cart),
             ),
+            onPressed: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => CheckoutScreen(
+                    cartItems: _cart,
+                    onClearCart: () {
+                      setState(() {
+                        _cart.clear();
+                      });
+                    },
+                  ),
+                ),
+              );
+              setState(() {});
+            },
           ),
+          const SizedBox(width: 4),
         ],
       ),
       body: _isLoading
